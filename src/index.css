@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-ivory: #FAFAF7;
+  --color-ivory-dark: #F4F4EF;
+  --color-primary: #0A9396;
+  --color-secondary: #023047;
+}
+
+@layer base {
+  body {
+    @apply bg-ivory text-[#1A1A1A] antialiased selection:bg-primary selection:text-white;
+  }
+}
+
+@layer utilities {
+  .backdrop-blur-nav {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+  
+  .glossy-shine::before {
+    content: "";
+    @apply absolute inset-0 pointer-events-none rounded-[inherit] z-20;
+    background: 
+      linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 50%),
+      linear-gradient(225deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 30%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+  }
+
+  .glossy-shine::after {
+    content: "";
+    @apply absolute inset-[-100%] pointer-events-none z-20 opacity-0 transition-opacity duration-700;
+    background: linear-gradient(
+      120deg, 
+      transparent 30%, 
+      rgba(255,255,255,0.2) 40%, 
+      rgba(255,255,255,0.2) 45%, 
+      transparent 55%
+    );
+  }
+
+  .glossy-shine:hover::after {
+    @apply opacity-100;
+    animation: sweep 1.5s ease-in-out infinite;
+  }
+
+  @keyframes sweep {
+    0% { transform: translateX(-20%) translateY(-20%); }
+    100% { transform: translateX(20%) translateY(20%); }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F4EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #0A9396;
+  border-radius: 3px;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+
+.float-card {
+  animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  opacity: 0;
+}
+
+.fade-up.animate {
+  animation: fadeUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
